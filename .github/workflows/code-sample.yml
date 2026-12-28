@@ -1,0 +1,40 @@
+name: Code sample
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Format, tests and demo with .NET ${{ matrix.dotnet }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        dotnet: ['10.0', '11.0']
+    defaults:
+      run:
+        working-directory: code-sample
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: ${{ matrix.dotnet }}.x
+      # The runner has several versions. This file selects the one of this job.
+      - run: dotnet new globaljson --sdk-version ${{ matrix.dotnet }}.100 --roll-forward latestFeature
+      - run: dotnet restore
+      - name: Code style
+        run: dotnet format --no-restore --verify-no-changes
+      - name: Tests
+        run: dotnet test --no-restore
+      - name: Demo
+        run: dotnet run --project demo

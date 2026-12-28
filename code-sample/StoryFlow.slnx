@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="src/StoryFlow/StoryFlow.csproj" />
+  <Project Path="tests/StoryFlow.Tests/StoryFlow.Tests.csproj" />
+  <Project Path="demo/StoryFlow.Demo.csproj" />
+</Solution>

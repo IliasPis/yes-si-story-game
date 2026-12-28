@@ -1,0 +1,11 @@
+<Project>
+  <PropertyGroup>
+    <Nullable>enable</Nullable>
+    <!-- A fixed level, so a newer SDK does not find new reasons to stop the build. -->
+    <AnalysisLevel>9.0-recommended</AnalysisLevel>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <Authors>Ilias Pisanos</Authors>
+    <Copyright>Copyright (c) 2026 Ilias Pisanos</Copyright>
+  </PropertyGroup>
+</Project>
